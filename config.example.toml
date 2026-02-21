@@ -1,0 +1,31 @@
+# pcap-to-graph configuration
+#
+# Copy this file to config.toml and adjust as needed.
+
+[capture]
+# Network interface to capture on
+interface = "en0"
+# BPF filter expression (capture only IP traffic)
+bpf_filter = "ip"
+# Enable promiscuous mode
+promiscuous = true
+
+[batching]
+# Batching mode: "packet_count" or "time_window"
+mode = "packet_count"
+# Number of packets per batch (when mode = "packet_count")
+packet_count = 50
+# Seconds per batch (when mode = "time_window")
+time_window_secs = 10
+
+[database]
+# AstraeaDB gRPC server host
+host = "127.0.0.1"
+# AstraeaDB gRPC port
+grpc_port = 50051
+
+[output]
+# Ports to flag/label in the graph (optional enrichment)
+watched_ports = [22, 80, 443, 3306, 5432]
+# Logging level: trace, debug, info, warn, error
+log_level = "info"
